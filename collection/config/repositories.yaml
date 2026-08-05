@@ -1,0 +1,10 @@
+repositories:
+  - {full_name: vllm-project/vllm, role: inference_serving_infrastructure}
+  - {full_name: sgl-project/sglang, role: inference_serving_infrastructure}
+  - {full_name: langchain-ai/langchain, role: llm_application_framework}
+  - {full_name: run-llama/llama_index, role: llm_application_framework}
+  - {full_name: open-webui/open-webui, role: complete_llm_application}
+  - {full_name: Mintplex-Labs/anything-llm, role: complete_llm_application}
+  - {full_name: ggml-org/llama.cpp, role: edge_cross_platform_runtime}
+  - {full_name: mlc-ai/mlc-llm, role: edge_cross_platform_runtime}
+

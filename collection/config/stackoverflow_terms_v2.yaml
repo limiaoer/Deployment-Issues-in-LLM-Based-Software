@@ -1,0 +1,54 @@
+version: terms-v2-candidate
+date_from: 2024-01-01
+date_to: 2026-06-30
+query_slice: quarter
+query_fields: [title, body]
+
+text_entities:
+  generic:
+    - large language model
+    - LLM
+    - generative AI
+  models:
+    - ChatGPT
+    - GPT-3
+    - GPT-4
+    - GPT-4o
+    - Claude
+    - Gemini
+    - Google Bard
+    - Gemma
+    - Llama 2
+    - Llama 3
+    - Mistral 7B
+    - Mixtral
+    - Qwen
+  providers_and_apis:
+    - OpenAI API
+    - ChatGPT API
+    - Azure OpenAI
+    - Azure AI Foundry
+    - Anthropic API
+    - Gemini API
+    - Google Generative AI
+    - Vertex AI
+    - Amazon Bedrock
+    - Hugging Face
+  frameworks_and_projects:
+    - LangChain
+    - LangGraph
+    - LlamaIndex
+    - llama-index
+    - Ollama
+    - vLLM
+    - SGLang
+    - llama.cpp
+    - llama-cpp-python
+    - MLC-LLM
+    - Open WebUI
+    - AnythingLLM
+    - text-generation-inference
+    - TGI
+    - Transformers
+    - Model Context Protocol
+

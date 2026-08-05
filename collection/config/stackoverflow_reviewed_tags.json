@@ -1,0 +1,24 @@
+{
+  "version": "terms-v2-tag-review-2026-07-25",
+  "status": "independent_llm_review_complete",
+  "include": [
+    "py-langchain",
+    "langgraph",
+    "llama-index",
+    "chatgpt-api",
+    "retrieval-augmented-generation",
+    "google-generativeai",
+    "mistral-7b",
+    "openaiembeddings",
+    "langchain-agents",
+    "llamacpp",
+    "llama3",
+    "langchain-js",
+    "llama-cpp-python",
+    "openai-assistants-api",
+    "spring-ai",
+    "model-context-protocol",
+    "gpt-3"
+  ]
+}
+
