@@ -1,0 +1,102 @@
+channel,field,query_string,total_returned,pages_fetched
+expanded_tag,tag,llama-index,184,10
+expanded_tag,tag,model-context-protocol,175,10
+expanded_tag,tag,py-langchain,174,10
+expanded_tag,tag,langgraph,145,10
+expanded_tag,tag,chatgpt-api,123,10
+expanded_tag,tag,spring-ai,101,10
+expanded_tag,tag,retrieval-augmented-generation,88,10
+expanded_tag,tag,google-generativeai,87,10
+expanded_tag,tag,openaiembeddings,62,10
+expanded_tag,tag,mistral-7b,58,10
+expanded_tag,tag,langchain-agents,50,10
+expanded_tag,tag,llama3,45,10
+expanded_tag,tag,llamacpp,45,10
+expanded_tag,tag,llama-cpp-python,39,10
+expanded_tag,tag,langchain-js,35,10
+expanded_tag,tag,openai-assistants-api,28,10
+expanded_tag,tag,gpt-3,21,10
+text_entity,body,ChatGPT,3978,46
+text_entity,body,LLM,891,13
+text_entity,body,Gemini,805,12
+text_entity,body,LangChain,667,12
+text_entity,title,LangChain,507,12
+text_entity,body,Claude,391,10
+text_entity,body,Transformers,360,10
+text_entity,title,LLM,279,10
+text_entity,title,Gemini,278,10
+text_entity,body,Ollama,275,10
+text_entity,body,Vertex AI,215,10
+text_entity,body,Hugging Face,208,10
+text_entity,body,OpenAI API,205,10
+text_entity,body,Azure OpenAI,188,10
+text_entity,title,Vertex AI,171,10
+text_entity,title,Ollama,169,10
+text_entity,title,Transformers,156,10
+text_entity,title,Azure OpenAI,130,10
+text_entity,title,OpenAI API,125,10
+text_entity,body,Gemini API,121,10
+text_entity,body,generative AI,113,10
+text_entity,body,LangGraph,108,10
+text_entity,title,Hugging Face,107,10
+text_entity,title,Claude,104,10
+text_entity,body,GPT-4,93,10
+text_entity,title,LangGraph,93,10
+text_entity,title,ChatGPT,82,10
+text_entity,body,GPT-4o,80,10
+text_entity,body,LlamaIndex,75,10
+text_entity,title,Gemini API,73,10
+text_entity,title,LlamaIndex,56,10
+text_entity,body,llama-index,51,10
+text_entity,title,llama-index,51,10
+text_entity,body,Llama 2,46,10
+text_entity,body,Mistral 7B,44,10
+text_entity,body,Llama 3,42,10
+text_entity,body,Model Context Protocol,39,10
+text_entity,body,vLLM,36,10
+text_entity,body,large language model,35,10
+text_entity,body,Gemma,32,10
+text_entity,body,llama.cpp,31,10
+text_entity,title,vLLM,31,10
+text_entity,body,Amazon Bedrock,25,10
+text_entity,body,Qwen,25,10
+text_entity,title,GPT-4,25,10
+text_entity,body,Azure AI Foundry,24,10
+text_entity,body,ChatGPT API,24,10
+text_entity,body,Google Generative AI,22,10
+text_entity,title,Llama 3,21,10
+text_entity,title,llama-cpp-python,21,10
+text_entity,body,llama-cpp-python,20,10
+text_entity,body,Open WebUI,20,10
+text_entity,title,Azure AI Foundry,20,10
+text_entity,body,Mixtral,19,10
+text_entity,title,generative AI,19,10
+text_entity,title,ChatGPT API,18,10
+text_entity,title,GPT-4o,18,10
+text_entity,title,llama.cpp,17,10
+text_entity,title,Mistral 7B,16,10
+text_entity,title,Llama 2,15,10
+text_entity,title,Amazon Bedrock,14,10
+text_entity,body,Google Bard,11,10
+text_entity,title,Gemma,11,10
+text_entity,title,Google Generative AI,10,10
+text_entity,title,Model Context Protocol,10,10
+text_entity,title,Open WebUI,9,10
+text_entity,title,Qwen,9,10
+text_entity,body,Anthropic API,7,10
+text_entity,body,GPT-3,6,10
+text_entity,title,Mixtral,6,10
+text_entity,body,SGLang,4,10
+text_entity,title,large language model,4,10
+text_entity,title,Anthropic API,3,10
+text_entity,body,AnythingLLM,2,10
+text_entity,body,MLC-LLM,1,10
+text_entity,body,text-generation-inference,1,10
+text_entity,body,TGI,1,10
+text_entity,title,AnythingLLM,1,10
+text_entity,title,GPT-3,1,10
+text_entity,title,SGLang,1,10
+text_entity,title,TGI,1,10
+text_entity,title,Google Bard,0,10
+text_entity,title,MLC-LLM,0,10
+text_entity,title,text-generation-inference,0,10
