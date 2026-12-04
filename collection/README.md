@@ -1,52 +1,85 @@
-# GitHub 与 Stack Overflow 数据抓取代码
+# GitHub and Stack Overflow Data Collectors
 
-本目录从正式实验项目中抽取并整理了两套抓取器，只包含数据收集所需代码、正式配置和测试，不包含原始数据、日志、缓存、标注代码或任何 API key。
+This directory contains the standalone, credential-safe data collection package for the study **"An Empirical Study of Deployment Issues in LLM-Based Software."** It provides the collectors and frozen search configurations used to retrieve the study corpus (`2024-01-01` to `2026-06-30`, snapshot date `2026-07-24`), without bundling API credentials, raw response caches, or runtime state files.
 
-- GitHub：覆盖 8 个正式研究仓库；按创建月份调用 Search API，遇到 1,000 条上限会继续拆分时间窗口；排除 pull request，但不按标签、状态或维护者响应过滤 issue；支持评论全量分页、断点文件、原子压缩输出和不可变结果复用。全量模式中的 timeline 明确延迟到筛选后补全。
-- Stack Overflow：采用正式 terms-v2 检索框架；按季度分别检索标题、正文中的 LLM 实体和审核通过的标签，保存每页原始 API 响应及 SHA-256 清单，去重后补全全部答案、问题评论和答案评论。
+---
 
-## 安装
+## Overview
 
-需要 Python 3.11 或更新版本。
+- **GitHub Collector (`src/collection_collectors/github.py`):**
+  - Covers the **8 open-source repositories** defined in `config/repositories.yaml` across four architectural roles (inference serving infrastructure, LLM application frameworks, complete LLM applications, and edge/cross-platform runtimes).
+  - Queries the GitHub Search API by monthly creation windows (`is:issue`, excluding pull requests) without filtering on issue labels, open/closed state, or maintainer responses.
+  - Automatically bisects any date window exceeding GitHub's 1,000-result Search API limit, paginates repository issue comments with resumable checkpoints, writes compressed `.jsonl.gz` shards atomically, and reuses completed immutable shards. In full-frame runs, issue timeline enrichment is deferred until post-screening.
+- **Stack Overflow Collector (`src/collection_collectors/stackoverflow.py`):**
+  - Implements the dual-channel **`terms-v2`** retrieval frame defined in `config/stackoverflow_terms_v2.yaml` and `config/stackoverflow_reviewed_tags.json`.
+  - Executes **101 logical queries** across 10 calendar quarters (`2024-Q1` to `2026-Q2`):
+    1. `text_entity` channel: **42 LLM entities** queried independently in `title` and `body` via `/2.3/search/advanced` (`84` logical queries).
+    2. `expanded_tag` channel: **17 independently reviewed tags** queried via `/2.3/questions` (`17` logical queries).
+  - Caches every raw API response page with SHA-256 hashes, deduplicates matched questions by `question_id`, records all matched channels/queries under `terms_v2_retrieval`, and enriches each unique question with full answers, question comments, and answer comments.
+- **Pre-Deduplication Query Summary (`stackoverflow_query_summary.csv`):**
+  - Archives the pre-deduplication hit counts (`total_returned`) and fetched API page counts (`pages_fetched`) across the 10 quarterly slices for every one of the 101 logical Stack Overflow queries (`17` `expanded_tag` rows + `84` `text_entity` rows), prior to `question_id` deduplication (`4,474` unique questions).
 
-```powershell
-cd "D:\APP\codex\workspace\Deployment Issues in LLM-Based Software\collection"
+---
+
+## Environment & Setup
+
+Requires **Python 3.11 or later**.
+
+```bash
+cd collection
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+# Windows (PowerShell): .\.venv\Scripts\Activate.ps1
+# Linux / macOS:        source .venv/bin/activate
 python -m pip install -r requirements.txt
-Copy-Item .env.example .env
-notepad .env
+cp .env.example .env
 ```
 
-在 `.env` 中填写 `GITHUB_TOKEN`。`STACKEXCHANGE_KEY` 对公开数据抓取不是强制项，但没有 key 时配额较低。不要把真实 key 写进命令、源码、YAML、截图或提交记录。
+Open `.env` in a local editor and configure your credentials:
+- `GITHUB_TOKEN`: **Required** for GitHub collection.
+- `STACKEXCHANGE_KEY`: **Optional** for public Stack Overflow requests, though omitting it results in a lower anonymous daily quota.
 
-## 使用
+> **Credential Safety:** Never place real tokens or API keys in command-line arguments, source files, YAML/JSON configs, or Git commits. `.env` is excluded via `.gitignore`, and this repository contains no real credentials.
 
-```powershell
-# 只报告 present/missing/valid/invalid，不输出密钥或密钥片段
+---
+
+## Usage
+
+Run all commands from the `collection/` directory:
+
+```bash
+# Check credential presence and API validity safely (prints status only, never secret values)
 python collect.py doctor
 
-# 小规模连通性测试：每个 GitHub 仓库最多 20 条，SO 最终输出最多 20 条
+# Bounded connectivity test: up to 20 issues per GitHub repo, or 20 deduplicated SO questions
 python collect.py github --max-items 20
 python collect.py stackoverflow --max-items 20
 
-# 正式窗口全量抓取
+# Collect the complete configured study frame (GitHub + Stack Overflow)
 python collect.py all
 
-# 只抓一个仓库
+# Collect a specific GitHub repository only
 python collect.py github --repo vllm-project/vllm
 
-# 复用已缓存的 SO API 原始响应，不访问网络
+# Re-assemble Stack Overflow outputs purely from cached raw API pages without network calls
 python collect.py stackoverflow --cache-only
 ```
 
-默认研究窗口、快照日期、仓库和 SO 检索词位于 `config/`。输出写入 `data/raw/`，运行清单写入 `state/manifests/`。文件名包含快照日期、上限和评论模式，已完成的压缩 shard 被视为不可变文件，不会被后续运行覆盖。
+### Output Locations and Semantics
 
-`--max-items` 对 GitHub 是每个仓库的上限；对 Stack Overflow 是在完整检索框架去重后的最终证据补全上限。SO 的查询响应仍会完整缓存，以保持检索审计性。
+- Default study dates (`2024-01-01` to `2026-06-30`), `snapshot_date` (`2026-07-24`), repositories, and Stack Overflow query vocabularies are stored in `config/`.
+- Raw outputs are written to `data/raw/github/<owner>__<repo>/` and `data/raw/stackoverflow/snapshot-<date>/`.
+- Collection run manifests are written to `state/manifests/github_collection.json` and `state/manifests/stackoverflow_collection.json`.
+- Output shard filenames encode the date range, snapshot date, item cap (`full` vs. `cap<N>`), and comment mode. Completed `.jsonl.gz` shards are treated as immutable and will not be overwritten by subsequent runs.
+- `--max-items` caps each individual repository on GitHub; on Stack Overflow it caps the number of deduplicated questions enriched after running the retrieval queries (raw query pages remain cached to preserve retrieval auditability).
 
-## 验证
+---
 
-```powershell
-python -m pytest -q
+## Verification
+
+Verify Python syntax, CLI configuration, and local credential status:
+
+```bash
 python -m compileall collect.py src
+python collect.py --help
+python collect.py doctor
 ```

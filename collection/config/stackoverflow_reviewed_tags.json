@@ -1,6 +1,6 @@
 {
   "version": "terms-v2-tag-review-2026-07-25",
-  "status": "independent_llm_review_complete",
+  "status": "independent_manual_review_complete",
   "include": [
     "py-langchain",
     "langgraph",

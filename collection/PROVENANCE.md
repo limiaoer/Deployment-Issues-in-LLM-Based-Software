@@ -1,15 +1,18 @@
-# Provenance
+# Provenance and Packaging Scope
 
-This directory was assembled from the formal experiment at:
+This directory packages the standalone, credential-free data collection software used in the empirical study **"An Empirical Study of Deployment Issues in LLM-Based Software."**
 
-`D:\APP\codex\workspace\LLM-deployment-bug-empirical-study\llm_deployment_bug_study`
+## Component Overview
 
-Source mapping:
+- `collect.py`: Command-line entry point providing credential diagnostics (`doctor`) and bounded or full-frame execution for GitHub, Stack Overflow, or both sources.
+- `src/collection_collectors/github.py`: Repository-level GitHub issue and comment collector covering the eight studied open-source projects, with adaptive date-window splitting when a monthly Search API slice exceeds 1,000 results.
+- `src/collection_collectors/stackoverflow.py`: Dual-channel Stack Overflow collector (`terms-v2`) executing quarterly slices across text entities (`title` and `body`) and manually reviewed tags, caching raw API pages with SHA-256 verification, deduplicating by `question_id`, and enriching full answers and comments.
+- `config/study.yaml`, `config/repositories.yaml`, `config/stackoverflow_terms_v2.yaml`, and `config/stackoverflow_reviewed_tags.json`: Formal study window (`2024-01-01` to `2026-06-30`, snapshot `2026-07-24`), target repository frame, 42 LLM text entities, and 17 independently reviewed Stack Overflow tags.
+- `stackoverflow_query_summary.csv`: Pre-deduplication return counts and fetched page counts across all 101 logical Stack Overflow queries (`84` text-entity queries and `17` tag queries).
 
-- `src/collection_collectors/github.py` derives from `src/llm_deploy_study/collectors/github.py`.
-- `src/collection_collectors/stackoverflow.py` derives from the formal terms-v2 implementation in `src/llm_deploy_study/collectors/stackoverflow_terms_v2.py` and its runner `scripts/build_so_terms_v2.py`.
-- `config/repositories.yaml`, `config/stackoverflow_terms_v2.yaml`, and `config/stackoverflow_reviewed_tags.json` preserve the formal repository frame, terms-v2 entity frame, and independently reviewed include-tag set.
-- Tests derive from `tests/unit/test_collectors.py` and `tests/unit/test_stackoverflow_terms_v2.py`.
+## Clean-Room Packaging Guarantees
 
-Clean-package adaptations are limited to standalone CLI/config loading, parameterized snapshot dates, cap/snapshot/comment-aware immutable filenames, relative manifest paths, safer exception text, explicit client cleanup, and removal of annotation/analysis dependencies. No raw experiment data, response cache, logs, PID/state files, local `.env`, or credentials were copied.
-
+This public package includes only standalone CLI/collector code and frozen retrieval configurations:
+- Relative manifest and output paths are resolved locally under `collection/data/raw/` and `collection/state/manifests/` (both excluded via `.gitignore`).
+- Completed compressed shards use snapshot-, cap-, and comment-mode-aware filenames and are treated as immutable to prevent accidental overwrites.
+- No API tokens, local `.env` files, cached API responses, runtime logs, or process state files are included in version control.
